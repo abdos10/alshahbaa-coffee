@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#392420"/>
+      <stop offset="100%" stop-color="#48291E"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <g transform="translate(200,120)" fill="none" stroke="#D57302" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-30,20 C-30,40 -20,50 0,50 C20,50 30,40 30,20"/>
+    <path d="M-25,20 C-25,-10 -5,-20 0,-25 C5,-20 25,-10 25,20"/>
+    <path d="M-15,10 Q0,-30 15,10"/>
+    <ellipse cx="0" cy="15" rx="8" ry="5" fill="#D57302" stroke="none" opacity="0.3"/>
+  </g>
+  <text x="200" y="200" text-anchor="middle" fill="#D57302" font-family="sans-serif" font-size="12" opacity="0.5">صورة المنتج</text>
+</svg>
