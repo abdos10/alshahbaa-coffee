@@ -1,6 +1,6 @@
 import type { Product } from "@/types";
 
-const placeholder = "/images/products/placeholder.svg";
+const placeholder = "/images/products/product.png";
 
 export const placeholderProducts: Product[] = [
   {

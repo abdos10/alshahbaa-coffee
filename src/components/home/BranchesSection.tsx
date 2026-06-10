@@ -22,7 +22,7 @@ export default function BranchesSection() {
           {branches
             .sort((a, b) => a.order - b.order)
             .map((branch) => {
-              const imgSrc = "/images/branches/placeholder.webp";
+              const imgSrc = branch.image?.src || "/images/branches/branch.png";
               const hasCoords = branch.coordinates?.lat && branch.coordinates?.lng;
               const mapsUrl = hasCoords
                 ? `https://www.google.com/maps?q=${branch.coordinates!.lat},${branch.coordinates!.lng}`

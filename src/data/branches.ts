@@ -12,7 +12,7 @@ export const branches: Branch[] = [
       lng: 37.1416,
     },
     image: {
-      src: "/images/branches/akramiyah.jpg",
+      src: "/images/branches/branch.png",
       alt: "فرع الأكرمية",
     },
     order: 1,
@@ -28,7 +28,7 @@ export const branches: Branch[] = [
       lng: 37.1528,
     },
     image: {
-      src: "/images/branches/bab-al-faraj.jpg",
+      src: "/images/branches/branch.png",
       alt: "فرع باب الفرج",
     },
     order: 2,
@@ -44,7 +44,7 @@ export const branches: Branch[] = [
       lng: 37.1259,
     },
     image: {
-      src: "/images/branches/new-aleppo.jpg",
+      src: "/images/branches/branch.png",
       alt: "فرع حلب الجديدة",
     },
     order: 3,
