@@ -34,7 +34,7 @@ export default function HeroSection() {
           </p>
 
           <Link
-            href="/products"
+            href="/#products"
             className="group inline-flex items-center gap-1 px-6 md:px-6 py-3.5 md:py-4 text-base md:text-lg font-bold text-brand-dark bg-gradient-to-r from-brand-gold to-brand-gold-light rounded-2xl shadow-lg shadow-brand-gold/20 hover:shadow-xl hover:shadow-brand-gold/30 hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-gold focus:ring-offset-brand-dark"
           >
             تسوق الآن

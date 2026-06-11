@@ -1,10 +1,22 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { navLinks } from "@/data/navigation";
 import { site } from "@/data/site";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import MobileNav from "./MobileNav";
 
 export default function Navbar() {
+  const activeSection = useActiveSection();
+
+  const isActive = (href: string) => {
+    if (href === "/" && activeSection === "") return true;
+    if (href.startsWith("/#") && href.slice(1) === activeSection) return true;
+    if (href === activeSection) return true;
+    return false;
+  };
+
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-black/50 to-transparent">
       <div className="mx-auto max-w-7xl flex items-center justify-between px-4 md:px-8 h-20">
@@ -15,7 +27,7 @@ export default function Navbar() {
         <div className="flex md:hidden items-center gap-3">
           <span className="text-xs text-white/70 font-medium">{site.phone}</span>
           <Link
-            href="/contact"
+            href="/#contact"
             className="inline-flex items-center justify-center h-8 w-8 text-brand-gold border border-brand-gold/60 rounded-full hover:bg-brand-gold hover:text-brand-dark transition-all duration-300"
             aria-label="تواصل معنا"
           >
@@ -41,7 +53,12 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-2 text-sm text-white/80 hover:text-brand-gold transition-colors rounded-lg hover:bg-brand-gold/10 hover:shadow-lg hover:shadow-brand-gold/25 whitespace-nowrap"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`px-3 py-2 text-sm transition-colors rounded-lg whitespace-nowrap ${
+                isActive(link.href)
+                  ? "text-brand-gold bg-brand-gold/10 shadow-lg shadow-brand-gold/25"
+                  : "text-white/80 hover:text-brand-gold hover:bg-brand-gold/10 hover:shadow-lg hover:shadow-brand-gold/25"
+              }`}
             >
               {link.label}
             </Link>
@@ -53,7 +70,7 @@ export default function Navbar() {
             {site.phone}
           </span>
           <Link
-            href="/contact"
+            href="/#contact"
             className="inline-flex items-center justify-center h-10 w-10 text-brand-gold border border-brand-gold/60 rounded-full hover:bg-brand-gold hover:text-brand-dark transition-all duration-500 hover:shadow-lg hover:shadow-brand-gold/25 hover:-translate-y-0.5"
             aria-label="تواصل معنا"
           >

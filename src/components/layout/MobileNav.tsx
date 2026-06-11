@@ -5,12 +5,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { navLinks } from "@/data/navigation";
 import { site } from "@/data/site";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const activeSection = useActiveSection();
+
+  const isActive = (href: string) => {
+    if (href === "/" && activeSection === "") return true;
+    if (href.startsWith("/#") && href.slice(1) === activeSection) return true;
+    if (href === activeSection) return true;
+    return false;
+  };
 
   const focusableSelector =
     'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -116,7 +125,12 @@ export default function MobileNav() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block px-4 py-3 text-sm text-white/80 hover:text-brand-gold hover:bg-white/5 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-gold"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`block px-4 py-3 text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-gold ${
+                    isActive(link.href)
+                      ? "text-brand-gold bg-white/5"
+                      : "text-white/80 hover:text-brand-gold hover:bg-white/5"
+                  }`}
                 >
                   {link.label}
                 </Link>
@@ -124,8 +138,9 @@ export default function MobileNav() {
             </nav>
             <div className="px-4 py-4 border-t border-white/10">
               <Link
-                href="/contact"
+                href="/#contact"
                 onClick={() => setOpen(false)}
+                aria-current={isActive("/#contact") ? "page" : undefined}
                 className="flex items-center justify-center gap-2 w-full px-5 py-2.5 text-sm font-medium text-brand-gold border border-brand-gold/60 rounded-full hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
